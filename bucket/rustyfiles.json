@@ -1,0 +1,29 @@
+{
+    "version": "1.0.4",
+    "description": "A fast file manager for Windows, written in Rust.",
+    "homepage": "https://rustyfiles.com",
+    "license": "MIT",
+    "notes": "Settings live in %APPDATA%\\rustyfiles and stay when the app is updated or removed.",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.0.4/rustyfiles-win-Portable.zip",
+            "hash": "caf6c96b8a1def89fc3b9fd93f3568b059337b97b9c2b68f9bb47d916060db84"
+        }
+    },
+    "shortcuts": [
+        [
+            "rustyfiles.exe",
+            "rustyfiles"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/gelenmedya/rustyfiles"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v$version/rustyfiles-win-Portable.zip"
+            }
+        }
+    }
+}
