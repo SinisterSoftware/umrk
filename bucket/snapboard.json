@@ -2,7 +2,6 @@
     "version": "0.2.0",
     "description": "A fast, private, all-in-one screenshot & screen utility for Windows.",
     "homepage": "https://github.com/Flowdesktech/snapboard",
-    "checkver": "github",
     "license": "MIT",
     "architecture": {
         "64bit": {
