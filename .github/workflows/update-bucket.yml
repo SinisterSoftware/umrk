@@ -1,1 +1,65 @@
+name: Update Scoop manifests
 
+on:
+  schedule:
+    - cron: "17 18 * * *" # 03:17 JST every day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-scoop-manifests
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout bucket
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Scoop
+        shell: pwsh
+        run: |
+          Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+          Invoke-RestMethod get.scoop.sh | Invoke-Expression
+
+      - name: Update versions, URLs and hashes
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $scoopRoot = scoop prefix scoop
+          $checkver = Join-Path $scoopRoot 'bin/checkver.ps1'
+          $bucketDir = Join-Path $PWD 'bucket'
+
+          # Update manifests only when a newer version is found.
+          & $checkver -App '*' -Dir $bucketDir -Update -ThrowError
+
+          # Re-run every autoupdate definition, even at the same version.
+          # This refreshes hashes; mode=download computes them locally.
+          & $checkver -App '*' -Dir $bucketDir -ForceUpdate -ThrowError
+
+          # Validate JSON syntax before committing.
+          Get-ChildItem $bucketDir -Filter '*.json' | ForEach-Object {
+            Get-Content $_.FullName -Raw | ConvertFrom-Json | Out-Null
+          }
+
+      - name: Commit changes
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          if (git status --porcelain) {
+            git add bucket/*.json
+            git commit -m 'Update Scoop manifests'
+            git push
+          } else {
+            Write-Host 'No manifest changes.'
+          }
