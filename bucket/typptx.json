@@ -19,6 +19,9 @@
             "64bit": {
                 "url": "https://github.com/rice8y/typptx/releases/download/v$version/typptx-v$version-windows-x86_64.zip"
             }
+        },
+        "hash": {
+            "url": "https://github.com/rice8y/typptx/releases/download/v$version/SHA256SUMS"
         }
     }
 }
