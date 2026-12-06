@@ -2,14 +2,14 @@
 name: Update Scoop bucket
 
 on:
-  # 毎日 03:17 JST（18:17 UTC）に実行
+  # 毎日 03:17 JST（18:17 UTC）
   schedule:
     - cron: "17 18 * * *"
 
-  # GitHub Actionsから手動実行
+  # 手動実行
   workflow_dispatch:
 
-# GitHub Actionsからリポジトリへの書き込みを許可
+# GitHubへの書き込み権限
 permissions:
   contents: write
 
@@ -33,33 +33,32 @@ jobs:
           $scoopRoot = 'D:\scoop'
           $env:SCOOP = $scoopRoot
 
-          # Scoopインストーラーを取得
+          Write-Host "Installing Scoop to $scoopRoot"
+
           $installer = Join-Path $env:RUNNER_TEMP 'install-scoop.ps1'
+
           Invoke-WebRequest `
             -Uri 'https://get.scoop.sh' `
             -OutFile $installer
 
-          # 指定した場所にインストール
           & $installer -ScoopDir $scoopRoot
 
-          # インストール結果を確認
           $checkver = Join-Path $scoopRoot 'apps\scoop\current\bin\checkver.ps1'
 
           if (-not (Test-Path $checkver)) {
             throw "Scoop installation failed: $checkver"
           }
 
-          # 後続ステップにも環境変数とPATHを引き継ぐ
+          # 後続ステップに環境変数を引き継ぐ
           "SCOOP=$scoopRoot" |
             Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
           "$scoopRoot\shims" |
             Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
 
-          Write-Host "Scoop installed: $scoopRoot"
-          Write-Host "checkver: $checkver"
+          Write-Host "Scoop installed successfully."
 
-      # Scoop bucketのマニフェストを更新
+      # マニフェストのバージョンとハッシュを更新
       - name: Update manifests
         shell: pwsh
         run: |
@@ -76,27 +75,15 @@ jobs:
             throw "checkver.ps1 not found: $checkver"
           }
 
-          # 新しいバージョンを確認してマニフェストを更新
+          # 新しいバージョンを確認して更新
           Write-Host '=== Checking and updating versions ==='
 
           & $checkver -App '*' -Dir $bucketDir -Update -ThrowError
 
-          # バージョンが変わらない場合もハッシュを再確認
+          # 全アプリのハッシュを再確認
           Write-Host '=== Refreshing hashes ==='
 
           & $checkver -App '*' -Dir $bucketDir -ForceUpdate -ThrowError
-          if ($LASTEXITCODE -ne 0) {
-            throw "checkver update failed: exit code $LASTEXITCODE"
-          }
-
-          # バージョンが変わらない場合もハッシュを再確認
-          Write-Host '=== Refreshing hashes ==='
-
-          & $checkver -App '*' -Dir $bucketDir -ForceUpdate -ThrowError
-
-          if ($LASTEXITCODE -ne 0) {
-            throw "checkver force update failed: exit code $LASTEXITCODE"
-          }
 
           # JSONの構文を検証
           Write-Host '=== Validating JSON manifests ==='
@@ -117,10 +104,10 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
-          # bucket内のJSONだけをコミット対象にする
+          # bucket内のJSONのみをコミット対象にする
           git add -- bucket
 
-          # 変更がなければ終了
+          # 変更があるか確認
           git diff --cached --quiet
           $diffExitCode = $LASTEXITCODE
 
@@ -133,12 +120,14 @@ jobs:
             throw "git diff failed: exit code $diffExitCode"
           }
 
+          # コミット
           git commit -m "Update Scoop manifests"
 
           if ($LASTEXITCODE -ne 0) {
             throw 'git commit failed'
           }
 
+          # GitHubにプッシュ
           git push
 
           if ($LASTEXITCODE -ne 0) {
