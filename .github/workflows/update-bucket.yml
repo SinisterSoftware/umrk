@@ -81,6 +81,10 @@ jobs:
 
           & $checkver -App '*' -Dir $bucketDir -Update -ThrowError
 
+          # バージョンが変わらない場合もハッシュを再確認
+          Write-Host '=== Refreshing hashes ==='
+
+          & $checkver -App '*' -Dir $bucketDir -ForceUpdate -ThrowError
           if ($LASTEXITCODE -ne 0) {
             throw "checkver update failed: exit code $LASTEXITCODE"
           }
