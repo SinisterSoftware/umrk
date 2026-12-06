@@ -6,11 +6,6 @@
     "url": "https://github.com/kkato233/nkf/releases/download/v2.1.5.1/nkf_2.5.1.1.zip",
     "hash": "0aa1f2704efc9ffa52278596fa4aa6b134f911a33961dbc364860f3d41f5cc2d",
     "extract_dir": "x86",
-
-    "checkver": "github",
-    "autoupdate": {
-        "url": "https://github.com/kkato233/nkf/releases/download/v$version/nkf_$version.zip"
-    },
-
-    "bin": "nkf.exe"
+    "bin": "nkf.exe",
+    "notes": "Windows向け upstream の最新Releaseは v2.1.5.1-3 ですが、既存マニフェストの配布URL／アセット名との対応を確定できないため、自動更新テンプレートは設定していません。現行の固定URL・ハッシュを維持しています。次回更新時はReleaseアセット名を確認してから対応してください。"
 }

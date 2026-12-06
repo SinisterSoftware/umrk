@@ -28,7 +28,7 @@
     },
     "checkver": {
         "url": "https://forest.watch.impress.co.jp/library/software/diskinfo/",
-        "re": "<dd>v(\\d+\\.\\d+\\.\\d+.\\d+)"
+        "regex": "v(?<version>\\d+\\.\\d+\\.\\d+\\.\\d+)"
     },
     "pre_install": [
         "if(!(Test-Path(\"$dir\\DiskInfo3.ini\"))) { New-Item \"$dir\\DiskInfo3.ini\" | Out-Null }"
@@ -41,6 +41,9 @@
             "32bit": {
                 "url": "https://dforest.watch.impress.co.jp/library/d/diskinfo/11014/diskinfo$version.zip"
             }
+        },
+        "hash": {
+            "mode": "download"
         }
     }
 }

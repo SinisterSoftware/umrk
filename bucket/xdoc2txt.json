@@ -19,6 +19,9 @@
             "64bit": {
                 "url": "https://ebstudio.info/download/KWICFinder/xd2tx$cleanVersion_x64.zip"
             }
+        },
+        "hash": {
+            "mode": "download"
         }
     }
 }

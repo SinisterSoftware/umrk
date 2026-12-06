@@ -10,5 +10,19 @@
         }
     },
     "extract_dir": "memo_v0.0.22_windows_amd64",
-    "bin": "memo.exe"
+    "bin": "memo.exe",
+    "checkver": {
+        "github": "https://github.com/mattn/memo"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/mattn/memo/releases/download/v$version/memo_v$version_windows_amd64.zip",
+                "extract_dir": "memo_v${version}_windows_amd64"
+            }
+        },
+        "hash": {
+            "mode": "download"
+        }
+    }
 }

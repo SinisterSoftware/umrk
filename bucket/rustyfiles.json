@@ -24,6 +24,9 @@
             "64bit": {
                 "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v$version/rustyfiles-win-Portable.zip"
             }
+        },
+        "hash": {
+            "mode": "download"
         }
     }
 }

@@ -22,6 +22,9 @@
         "xpath": "/XML_DIZ_INFO/Program_Info/Program_Version"
     },
     "autoupdate": {
-        "url": "https://www.nirsoft.net/utils/hotkeyslist.zip"
+        "url": "https://www.nirsoft.net/utils/hotkeyslist.zip",
+        "hash": {
+            "mode": "download"
+        }
     }
 }

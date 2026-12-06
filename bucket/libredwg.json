@@ -37,6 +37,9 @@
             "32bit": {
                 "url": "https://github.com/LibreDWG/libredwg/releases/download/$version/libredwg-$majorVersion.$minorVersion-win32.zip"
             }
+        },
+        "hash": {
+            "mode": "download"
         }
     }
 }
