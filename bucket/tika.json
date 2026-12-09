@@ -1,10 +1,10 @@
 {
-    "version": "4.2.0",
+    "version": "4.3.0",
     "description": "Apache Tika is a toolkit for detecting and extracting metadata and structured text content from various documents using existing parser libraries.",
     "homepage": "https://tika.apache.org/",
     "license": "Apache-2.0",
-    "url": "https://dlcdn.apache.org/tika/4.2.0/tika-app-4.2.0.zip",
-    "hash": "c610c35c3ec09855be28fa27c64f0488864da6f2006c054aad59eb6ded010ccf",
+    "url": "https://dlcdn.apache.org/tika/4.3.0/tika-app-4.3.0.zip",
+    "hash": "274a0766f9ffc98e28d7e5fa0f2e4f8165d24b8bbd71ef3e8145bdb5974e980b",
     "pre_install": [
         "Get-ChildItem \"$dir\" 'tika-app?*.jar' | Select-Object -First 1 | Rename-Item -NewName 'tika-app.jar'",
         "Set-Content -Encoding ASCII -Path \"$dir\\tika.bat\" -Value \"@java -jar `\"%~dp0tika-app.jar`\" %*\"",
